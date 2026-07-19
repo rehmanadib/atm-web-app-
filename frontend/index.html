@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ATM Machine - A modern web-based automated teller machine simulation">
+    <title>ATM Machine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+
+    <div class="atm-container" id="atm-container">
+        <!-- Header -->
+        <div class="atm-header">
+            <div class="atm-logo">
+                <div class="logo-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="5" width="20" height="14" rx="2"/>
+                        <line x1="2" y1="10" x2="22" y2="10"/>
+                    </svg>
+                </div>
+                <span>SecureBank ATM</span>
+            </div>
+            <div class="atm-status">
+                <span class="status-dot"></span>
+                <span class="status-text">Online</span>
+            </div>
+        </div>
+
+        <!-- Screen Area -->
+        <div class="atm-screen" id="atm-screen">
+
+            <!-- Screen: Main Menu -->
+            <div class="screen active" id="screen-main">
+                <div class="screen-content">
+                    <div class="welcome-icon">
+                        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="url(#grad1)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <defs>
+                                <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#a78bfa"/>
+                                    <stop offset="100%" style="stop-color:#6366f1"/>
+                                </linearGradient>
+                            </defs>
+                            <rect x="2" y="5" width="20" height="14" rx="2"/>
+                            <line x1="2" y1="10" x2="22" y2="10"/>
+                        </svg>
+                    </div>
+                    <h1 class="screen-title">Welcome to<br><span class="highlight">SecureBank ATM</span></h1>
+                    <p class="screen-subtitle">Select an option to get started</p>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" onclick="showScreen('screen-login')">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                                <polyline points="10 17 15 12 10 7"/>
+                                <line x1="15" y1="12" x2="3" y2="12"/>
+                            </svg>
+                            Login
+                        </button>
+                        <button class="btn btn-secondary" onclick="showScreen('screen-create')">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="8.5" cy="7" r="4"/>
+                                <line x1="20" y1="8" x2="20" y2="14"/>
+                                <line x1="23" y1="11" x2="17" y2="11"/>
+                            </svg>
+                            Create Account
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen: Login -->
+            <div class="screen" id="screen-login">
+                <div class="screen-content">
+                    <button class="back-btn" onclick="showScreen('screen-main')">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="19" y1="12" x2="5" y2="12"/>
+                            <polyline points="12 19 5 12 12 5"/>
+                        </svg>
+                        Back
+                    </button>
+                    <h2 class="screen-title">Account Login</h2>
+                    <p class="screen-subtitle">Enter your credentials to continue</p>
+                    <form id="login-form" onsubmit="handleLogin(event)">
+                        <div class="input-group">
+                            <label for="login-customer">Customer Number</label>
+                            <input type="number" id="login-customer" placeholder="Enter customer number" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="login-pin">PIN</label>
+                            <input type="password" id="login-pin" placeholder="Enter PIN" required>
+                        </div>
+                        <div class="error-msg" id="login-error"></div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            </svg>
+                            Login
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Screen: Create Account -->
+            <div class="screen" id="screen-create">
+                <div class="screen-content">
+                    <button class="back-btn" onclick="showScreen('screen-main')">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="19" y1="12" x2="5" y2="12"/>
+                            <polyline points="12 19 5 12 12 5"/>
+                        </svg>
+                        Back
+                    </button>
+                    <h2 class="screen-title">Create Account</h2>
+                    <p class="screen-subtitle">Register a new bank account</p>
+                    <form id="create-form" onsubmit="handleCreateAccount(event)">
+                        <div class="input-group">
+                            <label for="create-customer">Customer Number</label>
+                            <input type="number" id="create-customer" placeholder="Choose a customer number" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="create-pin">PIN</label>
+                            <input type="password" id="create-pin" placeholder="Choose a PIN" required>
+                        </div>
+                        <div class="error-msg" id="create-error"></div>
+                        <div class="success-msg" id="create-success"></div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="8.5" cy="7" r="4"/>
+                                <line x1="20" y1="8" x2="20" y2="14"/>
+                                <line x1="23" y1="11" x2="17" y2="11"/>
+                            </svg>
+                            Create Account
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Screen: Account Type -->
+            <div class="screen" id="screen-account-type">
+                <div class="screen-content">
+                    <div class="user-badge" id="user-badge">
+                        <div class="user-avatar">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </div>
+                        <span id="user-name">Customer #</span>
+                    </div>
+                    <h2 class="screen-title">Select Account</h2>
+                    <p class="screen-subtitle">Choose the account you want to access</p>
+                    <div class="account-cards">
+                        <button class="account-card" onclick="selectAccount('checkings')">
+                            <div class="card-icon checkings-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="5" width="20" height="14" rx="2"/>
+                                    <line x1="2" y1="10" x2="22" y2="10"/>
+                                </svg>
+                            </div>
+                            <div class="card-info">
+                                <span class="card-label">Checkings</span>
+                                <span class="card-balance" id="card-checking-bal">$0.00</span>
+                            </div>
+                            <svg class="card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"/>
+                            </svg>
+                        </button>
+                        <button class="account-card" onclick="selectAccount('savings')">
+                            <div class="card-icon savings-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="12" y1="1" x2="12" y2="23"/>
+                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                                </svg>
+                            </div>
+                            <div class="card-info">
+                                <span class="card-label">Savings</span>
+                                <span class="card-balance" id="card-saving-bal">$0.00</span>
+                            </div>
+                            <svg class="card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <button class="btn btn-ghost btn-full" onclick="handleLogout()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                            <polyline points="16 17 21 12 16 7"/>
+                            <line x1="21" y1="12" x2="9" y2="12"/>
+                        </svg>
+                        Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- Screen: Account Actions (Checkings or Savings) -->
+            <div class="screen" id="screen-actions">
+                <div class="screen-content">
+                    <button class="back-btn" onclick="showScreen('screen-account-type')">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="19" y1="12" x2="5" y2="12"/>
+                            <polyline points="12 19 5 12 12 5"/>
+                        </svg>
+                        Back
+                    </button>
+                    <div class="balance-display">
+                        <span class="balance-label" id="action-account-label">Checkings Account</span>
+                        <span class="balance-amount" id="action-balance">$0.00</span>
+                    </div>
+                    <div class="action-grid">
+                        <button class="action-btn" onclick="showActionModal('balance')">
+                            <div class="action-icon balance-icon-bg">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <line x1="12" y1="8" x2="12" y2="12"/>
+                                    <line x1="12" y1="16" x2="12.01" y2="16"/>
+                                </svg>
+                            </div>
+                            <span>View Balance</span>
+                        </button>
+                        <button class="action-btn" onclick="showActionModal('withdraw')">
+                            <div class="action-icon withdraw-icon-bg">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="12" y1="5" x2="12" y2="19"/>
+                                    <polyline points="19 12 12 19 5 12"/>
+                                </svg>
+                            </div>
+                            <span>Withdraw</span>
+                        </button>
+                        <button class="action-btn" onclick="showActionModal('deposit')">
+                            <div class="action-icon deposit-icon-bg">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="12" y1="19" x2="12" y2="5"/>
+                                    <polyline points="5 12 12 5 19 12"/>
+                                </svg>
+                            </div>
+                            <span>Deposit</span>
+                        </button>
+                        <button class="action-btn" onclick="showActionModal('transfer')">
+                            <div class="action-icon transfer-icon-bg">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="17 1 21 5 17 9"/>
+                                    <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                                    <polyline points="7 23 3 19 7 15"/>
+                                    <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+                                </svg>
+                            </div>
+                            <span>Transfer</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
+        <div class="modal" id="modal" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
